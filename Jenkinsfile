@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -15,20 +16,19 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'C:\\Users\\sinch\\AppData\\Local\\Programs\\Python\\Python314\\python.exe app.py'
+                bat '"C:\\Users\\sinch\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" -m py_compile app.py'
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} .'
+                bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}'
-               
+                bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
             }
         }
     }
